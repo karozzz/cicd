@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        DOCKER_IMAGE = "karozrebaz/cicd"
+        DOCKER_IMAGE = "karoz04/cicd"
         DOCKER_TAG = "latest"
     }
 
