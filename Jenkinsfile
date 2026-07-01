@@ -15,19 +15,19 @@ pipeline {
 
         stage('Build') {
             steps {
-                bat 'npm install'
+                sh 'npm install'
             }
         }
 
         stage('Test') {
             steps {
-                bat 'npm test'
+                sh 'npm test'
             }
         }
 
         stage('Build Docker Image') {
             steps {
-                bat 'docker build -t %DOCKER_IMAGE%:%DOCKER_TAG% .'
+                sh 'docker build -t "$DOCKER_IMAGE:$DOCKER_TAG" .'
             }
         }
 
@@ -38,8 +38,8 @@ pipeline {
                     usernameVariable: 'DOCKER_USER',
                     passwordVariable: 'DOCKER_PASS'
                 )]) {
-                    bat 'docker login -u %DOCKER_USER% -p %DOCKER_PASS%'
-                    bat 'docker push %DOCKER_IMAGE%:%DOCKER_TAG%'
+                    sh 'docker login -u "$DOCKER_USER" -p "$DOCKER_PASS"'
+                    sh 'docker push "$DOCKER_IMAGE:$DOCKER_TAG"'
                 }
             }
         }
